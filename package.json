@@ -1,0 +1,39 @@
+{
+  "name": "zip-codes-api",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript client for the ZIP Codes API — US & Canadian postal data: address validation + ZIP+4, ZIP/postal & place autocomplete, radius search, distance, and 14 years of Census ACS demographics. Isomorphic, zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "zip code", "postal code", "geocoding", "address validation",
+    "autocomplete", "typeahead", "census", "acs", "demographics",
+    "canada", "api", "typescript"
+  ],
+  "author": "Zip-Codes.com <jharris@zip-codes.com>",
+  "license": "MIT",
+  "homepage": "https://www.zip-codes.com/api/",
+  "repository": { "type": "git", "url": "git+https://github.com/ZIP-Codes-API/zip-codes-api-js.git" },
+  "bugs": { "url": "https://github.com/ZIP-Codes-API/zip-codes-api-js/issues" },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}
